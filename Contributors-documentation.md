@@ -1,8 +1,6 @@
-# Contributors documentation
+# Github project workflow
 
-## Github project workflow
-
-### Releases Versioning
+## Releases Versioning
 
 Semantic versioning : major.minor.build.
 - major : new concepts
@@ -16,3 +14,8 @@ Tags to describe the status of a release (major.minor) :
 - preview : feature complete and ready to be tested
 - latest : latest stable version
 - supported : older version still supported for bug fixes
+- deprecated : older version with no support
+
+## Project Boards
+
+One project board per release, named "wordslab v$(maj).$(min)", and using the template "Automated Kanban".
