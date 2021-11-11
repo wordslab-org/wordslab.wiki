@@ -1,3 +1,56 @@
+# Organizations
+
+# Account
+
+## Personal dashboard
+
+Your personal dashboard is the first page you'll see when you sign in on GitHub.
+
+To access your personal dashboard once you're signed in, click the Github logo in the upper-left corner of any page on GitHub.
+
+In the "Recent activity" section of your news feed, you can quickly find and follow up with recently updated issues and pull requests you're working on.
+
+Open issues and pull requests appear in the recent activity section when:
+- You have opened an issue or pull request.
+- Someone has commented on an issue or pull request you opened.
+- Your issue or pull request was reopened.
+- Your review was requested on a pull request.
+- You were assigned to an issue or pull request.
+- You referenced an issue or pull request via a commit.
+- You commented on an issue or pull request.
+
+In the left sidebar of your dashboard, you can access the top repositories and teams you use.
+
+The list of top repositories is automatically generated, and can include any repository you have interacted with, whether it's owned directly by your account or not.
+
+In the "All activity" section of your news feed, you can view updates from repositories you're subscribed to and people you follow. The "All activity" section shows updates from repositories you watch or have starred, and from users you follow.
+
+You'll see updates in your news feed when a user you follow:
+- Stars a repository.
+- Follows another user.
+- Creates a public repository.
+- Opens an issue or pull request with "help wanted" or "good first issue" label on a repository you're watching.
+- Pushes commits to a repository you watch.
+- Forks a public repository.
+- Publishes a new release.
+
+In the "Explore repositories" section on the right side of your dashboard, you can explore recommended repositories in your communities. Recommendations are based on repositories you've starred or visited, the people you follow, and activity within repositories that you have access to
+
+## Permissions
+
+Repositories owned by user accounts have one owner. Ownership permissions can't be shared with another user account.
+
+You can also invite users on GitHub to your repository as collaborators.
+
+Collaborators on a personal repository can pull (read) the contents of the repository and push (write) changes to the repository.
+
+There is only one owner of a user-owned project board; this permission cannot be shared with another user account. 
+
+In addition to the owner, other people can collaborate on project boards. There are three levels of permissions for project board collaborators:
+- Read, which gives people permission to view a project board.
+- Write, which gives people permission to view a project board, link repositories to a project board, and interact with a project board. 
+- Admin, which gives people permission to view a project board, interact with a project board, manage project board settings, and manage other people's access to the project board.
+
 # Issues 
 
 Use GitHub Issues to track ideas, feedback, tasks, or bugs for work on GitHub.
