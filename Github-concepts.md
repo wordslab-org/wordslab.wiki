@@ -36,6 +36,41 @@ You'll see updates in your news feed when a user you follow:
 
 In the "Explore repositories" section on the right side of your dashboard, you can explore recommended repositories in your communities. Recommendations are based on repositories you've starred or visited, the people you follow, and activity within repositories that you have access to
 
+## Personal repository
+
+You can invite users to become collaborators to your personal repository.
+- Ask for the username of the person you're inviting as a collaborator. 
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- In the left sidebar, click Manage access.
+- Click Invite a collaborator.
+- In the search field, start typing the name of person you want to invite, then click a name in the list of matches.
+- Click Add NAME to REPOSITORY.
+- The user will receive an email inviting them to the repository. Once they accept your invitation, they will have collaborator access to your repository.
+
+Pending invitations will expire after 7 days, restoring any unclaimed licenses.
+
+When you remove a collaborator from your project, they lose read/write access to your repository. 
+
+If the repository is private and the person has created a fork, then that fork is also deleted.
+
+If you no longer want to be a collaborator on someone else's repository, you can remove yourself
+- In the upper-right corner of any page, click your profile photo, then click Settings.
+- In the left sidebar, click Repositories.
+- Next to the repository you want to leave, click Leave.
+- Read the warning carefully, then click "I understand, leave this repository.
+
+We recommend inviting another GitHub user to be your successor, to manage your user owned repositories if you cannot. 
+
+As a successor, they will have permission to:
+- Archive your public repositories.
+- Transfer your public repositories to their own user owned account.
+- Transfer your public repositories to an organization where they can create repositories.
+
+Successors cannot log into your account.
+
+An appointed successor can manage your public repositories after presenting a death certificate then waiting for 7 days or presenting an obituary then waiting for 21 days. 
+
 ## Permissions
 
 Repositories owned by user accounts have one owner. Ownership permissions can't be shared with another user account.
