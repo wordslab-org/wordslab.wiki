@@ -328,11 +328,15 @@ Users can filter issues by label to find all issues that have a specific label.
 
 You can use the default labels, or you can create a new label.
 
+https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels
+
 ## Milestones
 
 You can add a milestone to track the issue as part of a date based target.
 
 A milestone will show the progress of the issues as the target date approaches.
+
+https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
 
 ## Projects
 
@@ -434,6 +438,10 @@ Maintainers can use categories with the announcement format to share information
 To organize discussions more granularly, you can apply labels. For example, you can use labels to indicate the status of a discussion to make triaging more efficient.
 
 Each repository has one shared set of labels for issues, pull requests, and discussions.
+
+# Respositories
+
+https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
 
 # Github flow
 
@@ -595,6 +603,8 @@ Before you can enable required status checks, you must configure the repository 
 After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch. After all required status checks pass, any commits must either be pushed to another branch and then merged or pushed directly to the protected branch.
 
 You can set up required status checks to either be "loose" or "strict." The type of required status check you choose determines whether your branch is required to be up to date with the base branch before merging.
+
+https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks
 
 ## Merge methods
 
@@ -860,3 +870,16 @@ If you use more than 1 GB of bandwidth per month without purchasing a data pack,
 # Releases
 
 https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+
+# Packages
+
+https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages
+
+# Actions
+
+https://docs.github.com/en/actions/quickstart
+
+# Pages
+
+https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
+
