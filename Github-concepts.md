@@ -556,7 +556,104 @@ Syncing a fork from the web UI
 - Select the Fetch upstream drop-down.
 - Review the details about the commits from the upstream repository, then click Fetch and merge.
 
+## Protected branches
 
+You can protect important branches by setting branch protection rules, which define whether collaborators can delete or force push to the branch and set requirements for any pushes to the branch, such as passing status checks or a linear commit history.
+
+By default, the restrictions of a branch protection rule don't apply to people with admin permissions to the repository. You can optionally choose to include administrators, too.
+
+You can create a branch protection rule in a repository for a specific branch, all branches, or any branch that matches a name pattern you specify with fnmatch syntax. For example, to protect any branches containing the word release, you can create a branch rule for *release*.
+
+You can configure a pull request to merge automatically when all merge requirements are met. 
+
+For each branch protection rule, you can choose to enable or disable the following settings.
+- Require pull request reviews before merging
+- Require status checks before merging
+- Require conversation resolution before merging
+- Require signed commits
+- Require linear history
+- Require merge queue
+- Include administrators
+- Restrict who can push to matching branches
+- Allow force pushes
+- Allow deletions
+
+## Status checks
+
+Status checks let you know if your commits meet the conditions set for the repository you're contributing to.
+
+Status checks are based on external processes, such as continuous integration builds, which run for each push you make to a repository. You can see the pending, passing, or failing state of status checks next to individual commits in your pull request.
+
+Anyone with write permissions to a repository can set the state for any status check in the repository.
+
+You can see the overall state of the last commit to a branch on your repository's branches page or in your repository's list of pull requests.
+
+If status checks are required for a repository, the required status checks must pass before you can merge your branch into the protected branch.
+
+Before you can enable required status checks, you must configure the repository to use the status API.
+
+After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch. After all required status checks pass, any commits must either be pushed to another branch and then merged or pushed directly to the protected branch.
+
+You can set up required status checks to either be "loose" or "strict." The type of required status check you choose determines whether your branch is required to be up to date with the base branch before merging.
+
+## Merge methods
+
+You can configure pull request merge options on GitHub.com to meet your workflow needs and preferences for managing Git history. 
+
+You can enforce one type of merge method, such as commit squashing or rebasing, by only enabling the desired method for your repository.
+
+To merge pull requests, you must have write permissions in the repository.
+
+**Merge pull request**
+
+When you click the default Merge pull request option on a pull request on GitHub.com, all commits from the feature branch are added to the base branch in a merge commit. 
+- Main : A -> B -> C
+- Feature : A -> B -> C -> D -> E
+- Main : A -> B -> C -> F  ( <- E <- D <- ... )
+- D + E added to master via F
+
+The default merge method creates a merge commit. You can prevent anyone from pushing merge commits to a protected branch by enforcing a linear commit history.
+
+**Squash and merge**
+
+When you select the Squash and merge option on a pull request on GitHub.com, the pull request's commits are squashed into a single commit.
+
+Instead of seeing all of a contributor's individual commits from a topic branch, the commits are combined into one commit and merged into the default branch.
+
+Pull requests with squashed commits are merged using the fast-forward option.
+- Feature : C -> D -> E
+- Main : C -> F
+- D + E combined into F
+
+You can use squash and merge to create a more streamlined Git history in your repository. Work-in-progress commits are helpful when working on a feature branch, but they aren’t necessarily important to retain in the Git history. If you squash these commits into one commit while merging to the default branch, you can retain the original changes with a clear Git history.
+
+Before enabling squashing commits, consider these disadvantages:
+- You lose information about when specific changes were originally made and who authored the squashed commits.
+- If you continue working on the head branch of a pull request after squashing and merging, and then create a new pull request between the same branches, commits that you previously squashed and merged will be listed in the new pull request. You may also have conflicts that you have to repeatedly resolve in each successive pull request.
+- Some Git commands that use the "SHA" or "hash" ID may be harder to use since the SHA ID for the original commits is lost. For example, using git rerere may not be as effective.
+
+**Rebase and merge**
+
+When you select the Rebase and merge option on a pull request on GitHub.com, all commits from the topic branch (or head branch) are added onto the base branch individually without a merge commit. In that way, the rebase and merge behavior resembles a fast-forward merge by maintaining a linear project history. However, rebasing achieves this by re-writing the commit history on the base branch with new commits.
+
+The rebase and merge behavior on GitHub deviates slightly from git rebase. Rebase and merge on GitHub will always update the committer information and create new commit SHAs, whereas git rebase outside of GitHub does not change the committer information when the rebase happens on top of an ancestor commit. 
+
+https://git-scm.com/book/en/v2/Git-Branching-Rebasing
+
+To rebase and merge pull requests, you must have write permissions in the repository, and the repository must allow rebase merging.
+
+Before enabling commit rebasing, consider these disadvantages:
+- Repository contributors may have to rebase on the command line, resolve any conflicts, and force push their changes to the pull request's topic branch (or remote head branch) before they can use the rebase and merge option on GitHub.com. Force pushing must be done carefully so contributors don't overwrite work that others have based their work on.
+
+**Configuration**
+
+You can configure pull request merge options on GitHub.com to meet your workflow needs and preferences for managing Git history.- 
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- Under "Merge button", optionally select Allow merge commits. This allows contributors to merge a pull request with a full history of commits.
+- Under "Merge button", select Allow squash merging. This allows contributors to merge a pull request by squashing all commits into a single commit. If you select another merge method besides Allow squash merging, collaborators will be able to choose the type of merge commit when merging a pull request. 
+
+If there is a protected branch rule in your repository that requires a linear commit history, you must allow squash merging, rebase merging, or both.
 
 # Github Markdown syntax
 
