@@ -33,17 +33,6 @@ You can use organizations for free, with GitHub Free, which includes unlimited c
 
 With enterprise accounts, you can centrally manage policy and billing for multiple GitHub.com organizations. 
 
-## Roles and permissions
-
-A repository owned by a user account has two permission levels: the repository owner and collaborators.
-
-Organization members can have owner, billing manager, or member roles. 
-- Owners have complete administrative access to your organization
-- Billing managers can manage billing settings
-- Member is the default role for everyone else. 
-
-You can manage access permissions for multiple members at a time with teams. 
-
 ## Personal dashboard
 
 Your personal dashboard is the first page you'll see when you sign in on GitHub.
@@ -80,6 +69,8 @@ In the "Explore repositories" section on the right side of your dashboard, you c
 
 ## Personal repository
 
+A repository owned by a user account has two permission levels: the repository owner and collaborators.
+
 You can invite users to become collaborators to your personal repository.
 - Ask for the username of the person you're inviting as a collaborator. 
 - On GitHub.com, navigate to the main page of the repository.
@@ -113,11 +104,7 @@ Successors cannot log into your account.
 
 An appointed successor can manage your public repositories after presenting a death certificate then waiting for 7 days or presenting an obituary then waiting for 21 days. 
 
-### Permissions
-
 Repositories owned by user accounts have one owner. Ownership permissions can't be shared with another user account.
-
-You can also invite users on GitHub to your repository as collaborators.
 
 Collaborators on a personal repository can pull (read) the contents of the repository and push (write) changes to the repository.
 
@@ -127,6 +114,17 @@ In addition to the owner, other people can collaborate on project boards. There 
 - Read, which gives people permission to view a project board.
 - Write, which gives people permission to view a project board, link repositories to a project board, and interact with a project board. 
 - Admin, which gives people permission to view a project board, interact with a project board, manage project board settings, and manage other people's access to the project board.
+
+# Organizations
+
+## Membership
+
+Organization members can have owner, billing manager, or member roles. 
+- Owners have complete administrative access to your organization
+- Billing managers can manage billing settings
+- Member is the default role for everyone else. 
+
+You can manage access permissions for multiple members at a time with teams. 
 
 ## Organization repository
 
@@ -152,6 +150,8 @@ Organization owners can view people’s access to a repository within an organiz
 - Under your repository name, click  Insights.
 - In the left sidebar, click People.
 
+### Individual access
+
 Giving a person access to a repository
 - On GitHub.com, navigate to the main page of the repository.
 - Under your repository name, click  Settings.
@@ -170,6 +170,20 @@ Managing an individual's access to an organization repository
 - Review the person's access to a given repository, such as whether they're a collaborator or have access to the repository via team membership.
 
 When you remove a collaborator from a repository in your organization, the collaborator loses read and write access to the repository. If the repository is private and the collaborator has forked the repository, then their fork is also deleted, but the collaborator will still retain any local clones of your repository.
+
+### Team access
+
+You can give a team access to a repository, remove a team's access to a repository, or change a team's permission level for a repository.
+
+These operations follow the same procedure as for an individual, but selecting the Teams tab of your organization instead of the People tab.
+
+### Outside collaborator
+
+An outside collaborator is a person who isn't explicitly a member of your organization, but who has Read, Write, or Admin permissions to one or more repositories in your organization.
+
+Adding an outside collaborator to a private repository will use one of your organization's paid licenses.
+
+An organization owner can restrict the ability to invite collaborators. 
 
 # Issues 
 
