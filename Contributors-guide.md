@@ -2,41 +2,6 @@
 
 ## Github concepts
 
-### Projects
-
-A project is a customizable spreadsheet that integrates with your issues and pull requests on GitHub. 
-
-You can customize the layout by filtering, sorting, and grouping your issues and PRs. 
-
-You can also add custom fields to track metadata. 
-
-Your project automatically stays up-to-date with the information on GitHub. When a pull request or issue changes, your project reflects that change. 
-
-This integration also works both ways, so that when you change information about a pull request or issue from your project, the pull request or issue reflects that information.
-
-#### Task Metadata
-
-You can use custom fields to add metadata to your tasks. For example, you can track the following metadata:
-- a date field to track target ship dates
-- a number field to track the complexity of a task
-- a single select field to track whether a task is Low, Medium, or High priority
-- a text field to add a quick note
-- an iteration field to plan work week-by-week
-
-#### Project Views
-
-You can view your project as a high density table layout or as a board.
-
-To help you focus on specific aspects of your project, you can group, sort, or filter items.
-
-You can use the project command palette (Ctrl-k) to quickly change views or add fields. The command palette guides you so that you don't need to memorize custom keyboard shortcuts.
-
-#### Automating project management tasks
-
-Projects (beta) offers built-in workflows. For example, when an issue is closed, you can automatically set the status to "Done." 
-
-You can also use the GraphQL API and GitHub Actions to automate routine project management tasks. 
-
 ### Issues 
 
 Use GitHub Issues to track ideas, feedback, tasks, or bugs for work on GitHub.
@@ -101,9 +66,78 @@ You can @mention collaborators or teams to draw their attention to a comment.
 
 To link related issues in the same repository, you can type # followed by part of the issue title and then clicking the issue that you want to link. 
 
+### Projects
+
+A project is a customizable spreadsheet that integrates with your issues and pull requests on GitHub. 
+
+You can customize the layout by filtering, sorting, and grouping your issues and PRs. 
+
+You can also add custom fields to track metadata. 
+
+Your project automatically stays up-to-date with the information on GitHub. When a pull request or issue changes, your project reflects that change. 
+
+This integration also works both ways, so that when you change information about a pull request or issue from your project, the pull request or issue reflects that information.
+
+#### Task Metadata
+
+You can use custom fields to add metadata to your tasks. For example, you can track the following metadata:
+- a date field to track target ship dates
+- a number field to track the complexity of a task
+- a single select field to track whether a task is Low, Medium, or High priority
+- a text field to add a quick note
+- an iteration field to plan work week-by-week
+
+#### Project Views
+
+You can view your project as a high density table layout or as a board.
+
+To help you focus on specific aspects of your project, you can group, sort, or filter items.
+
+You can use the project command palette (Ctrl-k) to quickly change views or add fields. The command palette guides you so that you don't need to memorize custom keyboard shortcuts.
+
+#### Automating project management tasks
+
+Projects (beta) offers built-in workflows. For example, when an issue is closed, you can automatically set the status to "Done." 
+
+You can also use the GraphQL API and GitHub Actions to automate routine project management tasks. 
+
 ### Discussions
 
-You can use GitHub Discussions to ask and answer questions, share information, make announcements, and conduct or participate in conversations about a project. 
+With GitHub Discussions, the community for your project can create and participate in conversations within the project's repository. 
+
+You can enable or disable GitHub Discussions for a repository. 
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- Under "Features", select Discussions.
+
+Discussions empower a project's maintainers, contributors, and visitors to gather and accomplish the following goals in a central location, without third-party tools.
+- Share announcements and information, gather feedback, plan, and make decisions
+- Ask questions, discuss and answer the questions, and mark the discussions as answered
+- Foster an inviting atmosphere for visitors and contributors to discuss goals, development, administration, and workflows
+
+If a repository administrator or project maintainer enables GitHub Discussions for a repository, anyone who visits the repository can create and participate in discussions for the repository. 
+
+Repository administrators and project maintainers can manage discussions and discussion categories in a repository, and pin discussions to increase the visibility of the discussion. 
+
+Moderators and collaborators can mark comments as answers, lock discussions, and convert issues to discussions.
+
+You can organize discussions with categories and labels.
+
+#### Categories
+
+You can categorize discussions to help community members begin conversations in the right place, and to help community members find related discussions. All discussions must be created in a category. 
+
+People with maintain or admin permissions define the categories for a repository. Each category has a format: open-ended discussion, question and answer, or announcement. Each repository can have up to 10 categories.
+
+For discussions with a question/answer format, an individual comment within the discussion can be marked as the discussion's answer. GitHub will automatically recognize community members who contribute the most comments marked as answers to discussions with a question/answer format.
+
+Maintainers can use categories with the announcement format to share information, releases, or events. To keep discussions in these categories focused on important updates, only people with maintain or admin permissions can create new discussions, but anyone can comment and reply.
+
+#### Labels
+
+To organize discussions more granularly, you can apply labels. For example, you can use labels to indicate the status of a discussion to make triaging more efficient.
+
+Each repository has one shared set of labels for issues, pull requests, and discussions.
 
 ## Releases Versioning
 
