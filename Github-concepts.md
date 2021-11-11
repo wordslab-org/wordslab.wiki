@@ -1,6 +1,6 @@
 # Account
 
-## Types of Github accounts
+## Types of accounts
 
 **Personal user accounts**
 
@@ -33,7 +33,7 @@ You can use organizations for free, with GitHub Free, which includes unlimited c
 
 With enterprise accounts, you can centrally manage policy and billing for multiple GitHub.com organizations. 
 
-## Access permissions
+## Roles and permissions
 
 A repository owned by a user account has two permission levels: the repository owner and collaborators.
 
@@ -113,7 +113,7 @@ Successors cannot log into your account.
 
 An appointed successor can manage your public repositories after presenting a death certificate then waiting for 7 days or presenting an obituary then waiting for 21 days. 
 
-## Permissions
+### Permissions
 
 Repositories owned by user accounts have one owner. Ownership permissions can't be shared with another user account.
 
@@ -127,6 +127,49 @@ In addition to the owner, other people can collaborate on project boards. There 
 - Read, which gives people permission to view a project board.
 - Write, which gives people permission to view a project board, link repositories to a project board, and interact with a project board. 
 - Admin, which gives people permission to view a project board, interact with a project board, manage project board settings, and manage other people's access to the project board.
+
+## Organization repository
+
+You can give organization members, outside collaborators, and teams of people different levels of access to repositories owned by an organization by assigning them to roles. 
+
+From least access to most access, the roles for an organization repository are:
+- Read: Recommended for non-code contributors who want to view or discuss your project
+- Triage: Recommended for contributors who need to proactively manage issues and pull requests without write access
+- Write: Recommended for contributors who actively push to your project
+- Maintain: Recommended for project managers who need to manage the repository without access to sensitive or destructive actions
+- Admin: Recommended for people who need full access to the project, including sensitive and destructive actions like managing security or deleting a repository
+
+Organization owners can set base permissions that apply to all members of an organization when accessing any of the organization's repositories.
+
+Organization owners can also choose to further limit access to certain settings and actions across the organization.
+
+In addition to managing organization-level settings, organization owners have admin access to every repository owned by the organization. 
+
+[Permissions for each role](https://docs.github.com/en/organizations/managing-access-to-your-organizations-repositories/repository-roles-for-an-organization#permissions-for-each-role)
+
+Organization owners can view people’s access to a repository within an organization.
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Insights.
+- In the left sidebar, click People.
+
+Giving a person access to a repository
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- In the left sidebar, click Manage access.
+- To the right of "Manage access", click Invite teams or people.
+- In the search field, start typing the name of the person to invite, then click a name in the list of matches.
+- Under "Choose a role", select the repository role to assign the person, then click Add NAME to REPOSITORY.
+
+Managing an individual's access to an organization repository
+- In the top right corner of GitHub.com, click your profile photo, then click Your organizations.
+- Click the name of your organization.
+- Under your organization name, click  People.
+- Click either Members or Outside collaborators to manage people with different types of access.
+- To the right of the name of the person you'd like to manage, use the  drop-down menu, and click Manage.
+- On the "Manage access" page, next to the repository, click Manage access.
+- Review the person's access to a given repository, such as whether they're a collaborator or have access to the repository via team membership.
+
+When you remove a collaborator from a repository in your organization, the collaborator loses read and write access to the repository. If the repository is private and the collaborator has forked the repository, then their fork is also deleted, but the collaborator will still retain any local clones of your repository.
 
 # Issues 
 
