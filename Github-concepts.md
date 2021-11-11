@@ -493,6 +493,71 @@ After you merge your pull request, delete your branch. This indicates that the w
 
 Don't worry about losing information. Your pull request and commit history will not be deleted. You can always restore your deleted branch or revert your pull request if needed.
 
+# Pull Requests
+
+## Collaborative development models
+
+The way you use pull requests depends on the type of development model you use in your project. You can use the fork and pull model or the shared repository model.
+
+**Fork and pull model**
+
+In the fork and pull model, anyone can fork an existing repository and push changes to their personal fork. You do not need permission to the source repository to push to a user-owned fork. 
+
+The changes can be pulled into the source repository by the project maintainer. 
+
+When you open a pull request proposing changes from your user-owned fork to a branch in the source (upstream) repository, you can allow anyone with push access to the upstream repository to make changes to your pull request.
+
+This model is popular with open source projects as it reduces the amount of friction for new contributors and allows people to work independently without upfront coordination.
+
+**Shared repository model**
+
+In the shared repository model, collaborators are granted push access to a single shared repository and topic branches are created when changes need to be made.
+
+Pull requests are useful in this model as they initiate code review and general discussion about a set of changes before the changes are merged into the main development branch. 
+
+This model is more prevalent with small teams and organizations collaborating on private projects.
+
+## Forks
+
+A fork is a copy of a repository that you manage. Forks let you make changes to a project without affecting the original repository. 
+
+You can fetch updates from or submit changes to the original repository with pull requests.
+
+Forking a repository is similar to copying a repository, with two major differences:
+- You can use a pull request to suggest changes from your user-owned fork to the original repository, also known as the upstream repository.
+- You can bring changes from the upstream repository to your local fork by synchronizing your fork with the upstream repository.
+
+Deleting a fork will not delete the original upstream repository. You can make any changes you want to your fork—add collaborators, rename files, generate GitHub Pages—with no effect on the original. You cannot restore a deleted forked repository.
+
+When you make changes in your user-owned fork and open a pull request that compares your work to the upstream repository, you can give anyone with push access to the upstream repository permission to push changes to your pull request branch. This speeds up collaboration by allowing repository maintainers the ability to make commits or run tests locally to your pull request branch from a user-owned fork before merging. (but you cannot give push permissions to a fork owned by an organization)
+
+Only pull request authors can give upstream repository maintainers, or those with push access to the upstream repository, permission to make commits to their pull request's compare branch in a user-owned fork. 
+
+Pull request authors can give these permissions when they initially create a pull request from a user-owned fork or after they create the pull request.
+- On GitHub, navigate to the main page of the upstream repository of your pull request.
+- Under the upstream repository name, click  Pull requests.
+- In the list of pull requests, navigate to the pull request that you'd like to allow commits on.
+- On user-owned forks, if you want to allow anyone with push access to the upstream repository to make changes to your pull request, select Allow edits from maintainers.
+
+You must configure a remote that points to the upstream repository in Git to sync changes you make in a fork with the original repository. This also allows you to sync changes made in the original repository with the fork.
+
+```
+$ git remote add upstream https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git
+
+$ git remote -v
+> origin    https://github.com/YOUR_USERNAME/YOUR_FORK.git (fetch)
+> origin    https://github.com/YOUR_USERNAME/YOUR_FORK.git (push)
+> upstream  https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git (fetch)
+> upstream  https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git (push)
+```
+
+Syncing a fork from the web UI
+- On GitHub, navigate to the main page of the forked repository that you want to sync with the upstream repository.
+- Select the Fetch upstream drop-down.
+- Review the details about the commits from the upstream repository, then click Fetch and merge.
+
+
+
 # Github Markdown syntax
 
 ## Task lists
@@ -530,7 +595,7 @@ You can bring up a list of suggested issues and pull requests within the reposit
 Type the issue or pull request number or title to filter the list, and then press either tab or enter to complete the highlighted result.
 
 Formats : 
-- # and issue or pull request number
+- '#' and issue or pull request number
 - Username/Repository# and issue or pull request number
 - Organization_name/Repository# and issue or pull request number
 
