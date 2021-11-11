@@ -117,14 +117,113 @@ In addition to the owner, other people can collaborate on project boards. There 
 
 # Organizations
 
+## Organization profile
+
+You can share information about how to engage with your organization by creating an organization profile README. GitHub shows your organization profile README in the "Overview" tab of your organization.
+
+You can choose what information to include your organization profile README. Here are some examples of information that may be helpful in your organization's profile README.
+- An "About" section that describes your organization
+- Guidance for getting help in the organization
+
+Adding an organization profile README
+- If your organization does not already have a public .github repository, create a public .github repository.
+- In your organization's .github repository, create a README.md file in the profile folder.
+- Commit the changes to the README.md file. The content of the README.md will appear on your organization's profile.
+
 ## Membership
+
+You can invite anyone to become a member of your organization using their GitHub username or email address.
+
+Pending invitations will expire after 7 days, restoring any unclaimed licenses.
+
+If your organization requires members to use two-factor authentication, users that you invite must enable two-factor authentication before accepting the invitation. 
+
+Inviting a user to join your organization
+- In the top right corner of GitHub.com, click your profile photo, then click Your organizations.
+- Click the name of your organization.
+- Under your organization name, click  People.
+- On the People tab, click Invite member.
+- Type the username, full name, or email address of the person you want to invite and click Invite.
+- If the person you're inviting was an organization member within the last three months, choose whether to restore their privileges or start fresh, then click Invite and reinstate or Invite and start fresh.
+- If the person you're inviting has never been a member of the organization or if you cleared their privileges, choose an organization role for the user.
+- Optionally, add the user to teams in the organization.
+- Click Send invitation.
+- The invited person will receive an email inviting them to the organization. They will need to accept the invitation before becoming a member of the organization. You can edit or cancel an invitation any time before the user accepts.
 
 Organization members can have owner, billing manager, or member roles. 
 - Owners have complete administrative access to your organization
 - Billing managers can manage billing settings
 - Member is the default role for everyone else. 
 
+Security manager is an organization-level role that organization owners can assign to any team in an organization. When applied, it gives every member of the team permissions to manage security alerts and settings across your organization, as well as read permissions for all repositories in the organization.
+
 You can manage access permissions for multiple members at a time with teams. 
+
+While you can add users to an organization you've created, you can't create personal user accounts on behalf of another person.
+
+Because you access an organization by logging in to a user account, each of your team members needs to create their own user account. After you have usernames for each person you'd like to add to your organization, you can add the users to teams.
+
+Outside collaborators : To keep your organization's data secure while allowing access to repositories, you can add outside collaborators. An outside collaborator is a person who has access to one or more organization repositories but is not explicitly a member of the organization, such as a consultant or temporary employee. 
+
+## Teams
+
+Teams are groups of organization members that reflect your company or group's structure with cascading access permissions and mentions.
+
+You can use team synchronization to automatically add and remove organization members to teams through an identity provider. 
+
+Organization owners and team maintainers can give teams admin, read, or write access to organization repositories. 
+
+Organization members can send a notification to an entire team by mentioning the team's name. 
+
+Organization members can also send a notification to an entire team by requesting a review from that team.
+
+Organization members can request reviews from specific teams with read access to the repository where the pull request is opened. 
+
+Teams can be designated as owners of certain types or areas of code in a CODEOWNERS file.
+
+Teams can be visible or secret:
+- Visible teams can be viewed and @mentioned by every organization member.
+- Secret teams are only visible to the people on the team and people with owner permissions. They're great for hiding teams with sensitive names or members, such as those used for working with external partners or clients. Secret teams cannot be nested under parent teams or have child teams.
+
+You can view all the teams you belong to on your personal dashboard.
+
+Each team has its own page within an organization. On a team's page, you can view team members, child teams, and the team's repositories. Organization owners and team maintainers can access team settings and update the team's description and profile picture from the team's page.
+
+Organization members can create and participate in discussions with the team. 
+
+You can reflect your group or company's hierarchy within your GitHub organization with multiple levels of nested teams. A parent team can have multiple child teams, while each child team only has one parent team. You cannot nest secret teams.
+
+Child teams inherit the parent's access permissions, simplifying permissions management for large groups. Members of child teams also receive notifications when the parent team is @mentioned, simplifying communication with multiple groups of people.
+
+You can give a team member the ability to manage team membership and settings by assigning the team maintainer role.
+
+Before you can promote an organization member to team maintainer, the person must already be a member of the team.
+- In the top right corner of GitHub.com, click your profile photo, then click Your organizations.
+- Click the name of your organization.
+- Under your organization name, click  Teams.
+- On the Teams tab, click the name of the team.
+- At the top of the team page, click  Members.
+- Select the person or people you'd like to promote to team maintainer.
+- Above the list of team members, use the drop-down menu and click Change role....
+- Select a new role and click Change role.
+
+Only organization owners and maintainers of a parent team can create a new child team under a parent. 
+
+## Organization dashboard
+
+An organization's news feed shows other people's activity on repositories owned by that organization. You can use your organization's news feed to see when someone opens, closes, or merges an issue or pull request, creates or deletes a branch, creates a tag or release, comments on an issue, pull request, or commit, or pushes new commits to GitHub.
+
+Accessing your organization dashboard
+- To access the dashboard page, in the upper-left corner of any page on GitHub, click the Github logo.
+- In the upper-left corner of the page, click your username, and use the drop-down menu to click the desired organization.
+
+In the "Recent activity" section of your news feed, you can quickly find and follow up with recently updated issues and pull requests in your organization.
+
+In the left sidebar of your dashboard, you can access your organization's top repositories you're active in.
+
+In the "All activity" section of your news feed, you can view updates from other teams and repositories in your organization.
+
+The "All activity" section shows all recent activity in the organization, including activity in repositories you're not subscribed to and of people you're not following. For more information, see "About notifications" and "Following people."
 
 ## Organization repository
 
