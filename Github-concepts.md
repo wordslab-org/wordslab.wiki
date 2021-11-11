@@ -340,6 +340,20 @@ You can add the issue to an existing project.
 
 If you are using projects (beta), you can also populate metadata for the project. 
 
+## Linking a pull request or commit to an issue
+
+You can link an issue to a pull request manually or using a supported keyword ("Closes #10") in the pull request description.
+
+When you link a pull request to the issue the pull request addresses, collaborators can see that someone is working on the issue.
+
+When you merge a linked pull request into the default branch of a repository, its linked issue is automatically closed.
+
+Only manually linked pull requests can be manually unlinked. To unlink an issue that you linked using a keyword, you must edit the pull request description to remove the keyword.
+
+You can also use closing keywords in a commit message. 
+
+The issue will be closed when you merge the commit into the default branch, but the pull request that contains the commit will not be listed as a linked pull request.
+
 ## Comments
 
 After your issue is created, continue the conversation by adding comments to the issue. 
@@ -520,6 +534,17 @@ Formats :
 - Username/Repository# and issue or pull request number
 - Organization_name/Repository# and issue or pull request number
 
+## Using keywords in issues and pull requests
+
+To link a pull request to an issue to show that a fix is in progress and to automatically close the issue when someone merges the pull request, type one of the following keywords followed by a reference to the issue. 
+- close / closes / closed
+- fix / fixes / fixed
+- resolve / resolves / resolved
+
+For example, "Closes #10" or "Fixes octo-org/octo-repo#100".
+
+To mark an issue or pull request as a duplicate, type "Duplicate of" followed by the issue or pull request number it duplicates in the body of a new comment.
+
 ## Referencing Commits
 
 Format : 
@@ -547,6 +572,20 @@ Typing : will bring up a list of suggested emoji. The list will filter as you ty
 
 [Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet/blob/master/README.md)
 
-## Links to code
+## Link to a code snippet
 
-https://docs.github.com/en/github/writing-on-github/working-with-advanced-formatting/creating-a-permanent-link-to-a-code-snippet
+You can create a permanent link to a specific line or range of lines of code in a specific version of a file or pull request.
+
+This type of permanent link will render as a code snippet only in the repository it originated in. 
+
+In other repositories, the permalink code snippet will render as a URL.
+- On GitHub.com, navigate to the main page of the repository.
+- Locate the code you'd like to link to:
+  - To link to code from a file, navigate to the file.
+  - To link to code from a pull request, navigate to the pull request and click  Files changed. Then, browse to the file that contains the code you want include in your comment, and click View.
+- Choose whether to select a single line or a range:
+  - To select a single line of code, click the line number to highlight the line.
+  - To select a range of code, click the number of the first line in the range to highlight the line of code. Then, hover over the last line of the code range, press Shift, and click the line number to highlight the range.
+- To the left of the line or range of lines, click "...". On the drop-down menu, click Copy permalink.
+- Navigate to the conversation where you want to link to the code snippet.
+- Paste your permalink into a comment, and click Comment.
