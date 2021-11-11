@@ -655,6 +655,34 @@ You can configure pull request merge options on GitHub.com to meet your workflow
 
 If there is a protected branch rule in your repository that requires a linear commit history, you must allow squash merging, rebase merging, or both.
 
+## Merge queue
+
+Merge queues for pull requests can increase the rate at which pull requests are merged into a busy default branch, whilst ensuring that CI checks pass.
+
+Once a pull request has passed any required checks and approvals, a contributor can add the pull request to the merge queue. The queue then creates a temporary branch with that pull request and any pull requests ahead of it in the queue, and triggers any required continuous integration (CI) checks. Once CI checks pass, GitHub merges the pull request by fast-forwarding the default branch.
+
+If there are failed status checks or conflicts with the base branch, GitHub will remove the pull request from the queue. The pull request timeline will display the reason why the pull request has been removed from the queue.
+
+Repository administrators can configure merge queues for pull requests targeting selected branches of a repository. The requirement to use a merge queue is a branch protection setting called "Require merge queue" that can be enabled in branch protection rules.
+
+## Auto-merge
+
+You can allow or disallow auto-merge for pull requests in your repository.
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- Under "Merge button", select or deselect Allow auto-merge.
+
+If you allow auto-merge for pull requests in your repository, people with write permissions can configure individual pull requests in the repository to merge automatically when all merge requirements are met. 
+
+If someone who does not have write permissions pushes changes to a pull request that has auto-merge enabled, auto-merge will be disabled for that pull request. 
+
+## Automatic deletion of branches
+
+You can have head branches automatically deleted after pull requests are merged in your repository.
+- On GitHub.com, navigate to the main page of the repository.
+- Under your repository name, click  Settings.
+- Under "Merge button", select or unselect Automatically delete head branches.
+
 # Github Markdown syntax
 
 ## Task lists
@@ -751,3 +779,84 @@ In other repositories, the permalink code snippet will render as a URL.
 - To the left of the line or range of lines, click "...". On the drop-down menu, click Copy permalink.
 - Navigate to the conversation where you want to link to the code snippet.
 - Paste your permalink into a comment, and click Comment.
+
+# Large files
+
+## Size limits on GitHub
+
+GitHub limits the size of files allowed in repositories. 
+
+If you attempt to add or update a file that is larger than 50 MB, you will receive a warning from Git. The changes will still successfully push to your repository, but you can consider removing the commit to minimize performance impact.
+
+GitHub blocks pushes that exceed 100 MB.
+
+To track files beyond this limit, you must use Git Large File Storage (Git LFS). 
+
+If you need to distribute large files within your repository, you can create releases on GitHub.com instead of tracking the files. Releases allow you to package software, release notes, and links to binary files, for other people to use. 
+
+We don't limit the total size of the binary files in the release or the bandwidth used to deliver them. However, each individual file must be smaller than 2 GB.
+
+We recommend repositories remain small, ideally less than 1 GB, and less than 5 GB is strongly recommended
+
+Smaller repositories are faster to clone and easier to work with and maintain. If your repository excessively impacts our infrastructure, you might receive an email from GitHub Support asking you to take corrective action.
+
+You can find advice and a tool for repository analysis in the github/git-sizer repository.
+
+External dependencies can cause Git repositories to become very large. To avoid filling a repository with external dependencies, we recommend you use a package manager. Popular package managers for common languages include Bundler, Node's Package Manager, and Maven. These package managers support using Git repositories directly, so you don't need pre-packaged sources.
+
+## Removing files from history
+
+Removing a file added in the most recent unpushed commit.
+
+If the file was added with your most recent commit, and you have not pushed to GitHub.com, you can delete the file and amend the commit:
+- Change the current working directory to your local repository.
+- To remove the file, enter git rm --cached
+- Commit this change using --amend -CHEAD:
+- Push your commits to GitHub.com
+
+Removing a file that was added in an earlier commit.
+
+If you added a file in an earlier commit, you need to remove it from the repository's history. To remove files from the repository's history, you can use the BFG Repo-Cleaner or the git filter-branch command. 
+
+## Git LFS
+
+Git LFS handles large files by storing references to the file in the repository, but not the actual file itself. 
+
+To work around Git's architecture, Git LFS creates a pointer file which acts as a reference to the actual file (which is stored somewhere else).
+
+GitHub manages this pointer file in your repository. When you clone the repository down, GitHub uses the pointer file as a map to go and find the large file for you.
+
+Using Git LFS, you can store files up to: GitHub Free	2 GB.
+
+You can choose whether Git LFS objects are included in source code archives, such as ZIP files and tarballs, that GitHub creates for your repository.
+
+Git LFS's pointer file looks like this:
+```
+version https://git-lfs.github.com/spec/v1
+oid sha256:4cac19622fc3ada9c0fdeadb33f88f367b541f38b89102a3f1261ac81fd5bcb5
+size 84977953
+```
+
+In order to use Git LFS, you'll need to download and install a new program that's separate from Git : https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage
+
+Once Git LFS is installed, you need to associate it with a large file in your repository.
+- Change your current working directory to an existing repository you'd like to use with Git LFS.
+- To associate a file type in your repository with Git LFS, enter git lfs track followed by the name of the file extension you want to automatically upload to Git LFS.
+- Every file type you want to associate with Git LFS will need to be added with git lfs track. This command amends your repository's .gitattributes file and associates large files with Git LFS.
+- Tip: We strongly suggest that you commit your local .gitattributes file into your repository. Relying on a global .gitattributes file associated with Git LFS may cause conflicts when contributing to other Git projects.
+- Add a file to the repository matching the extension you've associated:
+- Commit the file and push it to GitHub
+
+Every account using Git Large File Storage receives 1 GB of free storage and 1 GB a month of free bandwidth. 
+
+If the bandwidth and storage quotas are not enough, you can choose to purchase an additional quota for Git LFS.
+
+When you commit and push a change to a file tracked with Git LFS, a new version of the entire file is pushed and the total file size is counted against the repository owner's storage limit. When you download a file tracked with Git LFS, the total file size is counted against the repository owner's bandwidth limit. Git LFS uploads do not count against the bandwidth limit.
+
+If you use more than 1 GB of storage without purchasing a data pack, you can still clone repositories with large assets, but you will only retrieve the pointer files, and you will not be able to push new files back up.
+
+If you use more than 1 GB of bandwidth per month without purchasing a data pack, Git LFS support is disabled on your account until the next month.
+
+# Releases
+
+https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
