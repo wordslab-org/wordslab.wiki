@@ -1,6 +1,48 @@
-# Organizations
-
 # Account
+
+## Types of Github accounts
+
+**Personal user accounts**
+
+Every person who uses GitHub.com has their own user account, which includes:
+- Unlimited public and private repositories with GitHub Free
+- Unlimited collaborators with GitHub Free
+- Additional features for private repositories with GitHub Pro
+- Ability to invite repository collaborators
+
+With Enterprise Managed Users, instead of using your personal account, members of an enterprise with managed users are provisioned accounts using the enterprise's identity provider (IdP). Managed users authenticate using their IdP instead of a GitHub.com username and password.
+
+Managed users can only interact with users, repositories, and organizations that are part of their enterprise. Managed users have read-only access to the rest of GitHub.com. 
+
+**Organization accounts**
+
+Organizations are shared accounts where groups of people can collaborate across many projects at once. 
+
+Owners and administrators can manage member access to the organization's data and projects with sophisticated security and administrative features.
+
+Organizations include:
+- Unlimited membership with a variety of roles that grant different levels of access to the organization and its data
+- The ability to give members a range of access permissions to your organization's repositories
+- Nested teams that reflect your company or group's structure with cascading access permissions and mentions
+- The ability for organization owners to view members' two-factor authentication (2FA) status
+- The option to require all organization members to use two-factor authentication
+
+You can use organizations for free, with GitHub Free, which includes unlimited collaborators on unlimited public repositories with full features, and unlimited private repositories with limited features.
+
+**Enterprise accounts**
+
+With enterprise accounts, you can centrally manage policy and billing for multiple GitHub.com organizations. 
+
+## Access permissions
+
+A repository owned by a user account has two permission levels: the repository owner and collaborators.
+
+Organization members can have owner, billing manager, or member roles. 
+- Owners have complete administrative access to your organization
+- Billing managers can manage billing settings
+- Member is the default role for everyone else. 
+
+You can manage access permissions for multiple members at a time with teams. 
 
 ## Personal dashboard
 
