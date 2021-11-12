@@ -454,7 +454,29 @@ Each repository has one shared set of labels for issues, pull requests, and disc
 
 # Respositories
 
-https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+A repository contains all of your project's files and each file's revision history. You can discuss and manage your project's work within the repository.
+
+You can own repositories individually, or you can share ownership of repositories with other people in an organization.
+
+You can restrict who has access to a repository by choosing a repository's visibility: public or private.
+- Public repositories are accessible to everyone on the internet. 
+- Private repositories are only accessible to you, people you explicitly share access with, and, for organization repositories, certain organization members.
+
+With GitHub Free for user accounts and organizations, you can work with unlimited collaborators on unlimited public repositories with a full feature set, or unlimited private repositories with a limited feature set. 
+
+Organization owners always have access to every repository created in an organization. 
+
+People with admin permissions for a repository can change an existing repository's visibility.
+
+For user-owned repositories, you can give other people collaborator access so that they can collaborate on your project. If a repository is owned by an organization, you can give organization members access permissions to collaborate on your repository. 
+
+You can use repositories to manage your work and collaborate with others.
+- You can use issues to collect user feedback, report software bugs, and organize tasks you'd like to accomplish. 
+- You can use GitHub Discussions to ask and answer questions, share information, make announcements, and conduct or participate in conversations about a project.
+- You can use pull requests to propose changes to a repository. 
+- You can use project boards to organize and prioritize your issues and pull requests. 
+
+Certain types of resources can be quite large, requiring excessive processing on GitHub. Because of this, limits are set to ensure requests complete in a reasonable amount of time.
 
 # Github flow
 
