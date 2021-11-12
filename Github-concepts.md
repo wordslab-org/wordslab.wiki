@@ -986,7 +986,45 @@ https://docs.github.com/en/repositories/releasing-projects-on-github/automatical
 
 # Packages
 
-https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages
+GitHub Packages is a platform for hosting and managing packages, including containers and other dependencies. 
+
+GitHub Packages combines your source code and packages in one place to provide integrated permissions management and billing, so you can centralize your software development on GitHub.
+
+You can integrate GitHub Packages with GitHub APIs, GitHub Actions, and webhooks to create an end-to-end DevOps workflow that includes your code, CI, and deployment solutions.
+
+GitHub Packages usage is free for public packages. For private packages, each account on GitHub.com receives a certain amount of free storage and data transfer, depending on the product used with the account. Any usage beyond the included amounts is controlled by spending limits. 
+
+GitHub Packages offers different package registries for commonly used package managers, such as 
+- npm
+- RubyGems
+- Apache Maven
+- Gradle
+- Docker
+- NuGet
+
+GitHub's Container registry is optimized for containers and supports Docker and OCI images. 
+
+You can view a package's README, as well as metadata such as licensing, download statistics, version history, and more on GitHub. 
+
+The permissions for a package are either inherited from the repository where the package is hosted or, for packages in the Container registry, they can be defined for specific user or organization accounts. 
+
+You can publish packages in a public repository (public packages) to share with all of GitHub, or in a private repository (private packages) to share with collaborators or an organization.
+
+GitHub Packages uses the native package tooling commands you're already familiar with to publish and install package versions.
+
+https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages#support-for-package-registries
+
+For more information about configuring your package client for use with GitHub Packages, see "Working with a GitHub Packages registry."
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-docker-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry
+- https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry
+
+## Permissions for GitHub Packages
 
 # Actions
 
