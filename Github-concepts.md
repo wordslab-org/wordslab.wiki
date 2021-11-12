@@ -920,7 +920,69 @@ If you use more than 1 GB of bandwidth per month without purchasing a data pack,
 
 # Releases
 
-https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+You can create a release to package software, along with release notes and links to binary files, for other people to use.
+
+Releases are deployable software iterations you can package and make available for a wider audience to download and use.
+
+Releases are based on Git tags, which mark a specific point in your repository's history. A tag date may be different than a release date since they can be created at different times. 
+
+Anyone with read access to a repository can view and compare releases, but only people with write permissions to a repository can manage releases. 
+
+You can manually create release notes while managing a release. Alternatively, you can automatically generate release notes from a default template, or customize your own release notes template.
+
+People with admin permissions to a repository can choose whether Git Large File Storage (Git LFS) objects are included in the ZIP files and tarballs that GitHub creates for each release. 
+
+If a release fixes a security vulnerability, you should publish a security advisory in your repository. GitHub reviews each published security advisory and may use it to send Dependabot alerts to affected repositories. 
+
+You can view the Dependents tab of the dependency graph to see which repositories and packages depend on code in your repository, and may therefore be affected by a new release.
+
+You can also use the Releases API to gather information, such as the number of times people download a release asset. 
+
+Storage and bandwidth quotas : Each file included in a release must be under 2 GB. There is no limit on the total size of a release, nor bandwidth usage.
+
+## Creating a release
+
+You can create new releases with release notes, @mentions of contributors, and links to binary files, as well as edit or delete existing releases.
+
+- On GitHub.com, navigate to the main page of the repository.
+- To the right of the list of files, click Releases.
+- Click Draft a new release.
+- Click Choose a tag, type a version number for your release, and press Enter. Alternatively, select an existing tag.
+- If you are creating a new tag, click Create new tag.
+- If you have created a new tag, use the drop-down menu to select the branch that contains the project you want to release.
+- Type a title and description for your release. If you @mention any GitHub users in the description, the published release will include a Contributors section with an avatar list of all the mentioned users. Alternatively, you can automatically generate your release notes by clicking Auto-generate release notes.
+- Optionally, to include binary files such as compiled programs in your release, drag and drop or manually select files in the binaries box.
+- To notify users that the release is not ready for production and may be unstable, select This is a pre-release.
+- Optionally, if GitHub Discussions are enabled in the repository, select Create a discussion for this release, then select the Category drop-down menu and click a category for the release discussion.
+- If you're ready to publicize your release, click Publish release. To work on the release later, click Save draft.
+- You can then view your published or draft releases in the releases feed for your repository. 
+
+Viewing tags
+- On GitHub.com, navigate to the main page of the repository.
+- To the right of the list of files, click Releases.
+- At the top of the Releases page, click Tags.
+
+## Automatically generate release notes
+
+Automatically generated release notes provide an automated alternative to manually writing release notes for your GitHub releases. 
+
+With automatically generated release notes, you can quickly generate an overview of the contents of a release. 
+
+You can also customize your automated release notes, using labels to create custom categories to organize pull requests you want to include, and exclude certain labels and users from appearing in the output.
+
+When creating a new release
+- To the top right of the description text box, click Auto-generate release notes.
+- Check the generated notes to ensure they include all (and only) the information you want to include.
+
+Creating a template for automatically generated release notes
+- On GitHub.com, navigate to the main page of the repository.
+- Above the list of files, using the Add file drop-down, click Create new file.
+- In the file name field, type .github/release.yml to create the release.yml file in the .github directory.
+- In the file, specify the pull request labels and authors you want to exclude from this release. You can also create new categories and list the pull request labels to be included in each of them. 
+
+Release template syntax 
+
+https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes#release-template-syntax
 
 # Packages
 
