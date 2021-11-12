@@ -1131,3 +1131,24 @@ https://docs.github.com/en/actions/quickstart
 
 https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
 
+# Developers
+
+## APIs
+
+https://docs.github.com/en/developers/overview/about-githubs-apis
+
+## Webhooks 
+
+https://docs.github.com/en/developers/webhooks-and-events/webhooks/about-webhooks
+
+## Events
+
+https://docs.github.com/en/developers/webhooks-and-events/events/github-event-types
+
+## Apps
+
+https://docs.github.com/en/developers/apps/getting-started-with-apps/about-apps
+
+## Marketplace
+
+https://docs.github.com/en/developers/github-marketplace/github-marketplace-overview/about-github-marketplace
