@@ -633,13 +633,29 @@ You can see the overall state of the last commit to a branch on your repository'
 
 If status checks are required for a repository, the required status checks must pass before you can merge your branch into the protected branch.
 
+There are two types of status checks on GitHub:
+- Checks
+- Statuses
+
+Checks are different from statuses in that they provide line annotations, more detailed messaging, and are only available for use with GitHub Apps.
+
+**Checks**
+
+When checks are set up in a repository, pull requests have a Checks tab where you can view detailed build output from status checks and rerun failed checks.
+
+When a specific line in a commit causes a check to fail, you will see details about the failure, warning, or notice next to the relevant code in the Files tab of the pull request.
+
+You can navigate between the checks summaries for various commits in a pull request, using the commit drop-down menu under the Conversation tab.
+
+When a repository is set to automatically request checks for pushes, you can choose to skip checks for an individual commit you push. When a repository is not set to automatically request checks for pushes, you can request checks for an individual commit you push. 
+- To skip checks for a commit, type your commit message and a short, meaningful description of your changes. After your commit description, before the closing quotation, add two empty lines followed by skip-checks: true
+- To request checks for a commit, type your commit message and a short, meaningful description of your changes. After your commit description, before the closing quotation, add two empty lines followed by request-checks: true:
+
 Before you can enable required status checks, you must configure the repository to use the status API.
 
 After enabling required status checks, all required status checks must pass before collaborators can merge changes into the protected branch. After all required status checks pass, any commits must either be pushed to another branch and then merged or pushed directly to the protected branch.
 
 You can set up required status checks to either be "loose" or "strict." The type of required status check you choose determines whether your branch is required to be up to date with the base branch before merging.
-
-https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks
 
 ## Merge methods
 
