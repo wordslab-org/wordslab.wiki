@@ -1026,6 +1026,62 @@ For more information about configuring your package client for use with GitHub P
 
 ## Permissions for GitHub Packages
 
+The permissions for packages are either repository-scoped or user/organization-scoped.
+
+A repository-scoped package inherits the permissions and visibility of the repository that owns the package. You can find a package scoped to a repository by going to the main page of the repository and clicking the Packages link to the right of the page.
+
+The GitHub Packages registries below use repository-scoped permissions:
+- npm registry
+- RubyGems registry
+- Apache Maven registry
+- NuGet registry
+
+Packages with granular permissions are scoped to a personal user or organization account. You can change the access control and visibility of the package separately from a repository that is connected (or linked) to a package.
+
+Currently, only the Container registry offers granular permissions for your container image packages.
+
+If you have admin permissions to a container image, you can set the access permissions for the container image to private or public. Public images allow anonymous access and can be pulled without authentication or signing in via the CLI.
+
+As an admin, you can also grant access permissions for a container image that are separate from the permissions you've set at the organization and repository levels.
+
+For container images published and owned by a user account, you can give any person an access role. For container images published and owned by an organization, you can give any person or team in the organization an access role.
+
+## Connecting a repository to a package
+
+By connecting a repository to a package, the package landing page will show information and links from the repository, such as the README.
+
+Connecting a repository to a user-owned package on GitHub
+- On GitHub, navigate to the main page of your user account.
+- In the top right corner of GitHub.com, click your profile photo, then click Your profile.
+- On your profile page, in the top right, click Packages.
+- Under your package versions, click Connect repository.
+- Select a repository, then click Connect repository.
+
+Connecting a repository to an organization-owned package on GitHub
+- On GitHub, navigate to the main page of your organization.
+- Under your organization name, click Packages.
+- Under your package versions, click Connect repository.
+- Select a repository, then click Connect repository.
+
+Connecting a repository to a container image using the command line
+- In your Dockerfile, add this line, replacing OWNER and REPO with your details:
+- LABEL org.opencontainers.image.source=https://github.com/OWNER/REPO
+- For example, if you're the user monalisa and own my-repo, you would add this line to your Dockerfile:
+- LABEL org.opencontainers.image.source=https://github.com/monalisa/my-repo
+- Build your container image. This example builds an image from the Dockerfile in the current directory and assigns the image name hello_docker.
+- $ docker build -t hello_docker .
+- Optionally, review details for the Docker image you want to tag.
+- Tag your Docker image with your desired image name and hosting destination.
+- $ docker tag IMAGE_NAME ghcr.io/OWNER/NEW_IMAGE_NAME:TAG
+- For example:
+- $ docker tag 38f737a91f39 ghcr.io/monalisa/hello_docker:latest
+- If you haven't already, authenticate to the Container registry.
+- $ echo $CR_PAT | docker login ghcr.io -u USERNAME --password-stdin
+- Push your container image to the Container registry.
+- $ docker push ghcr.io/OWNER/IMAGE-NAME:TAG
+- For example:
+- $ docker push ghcr.io/monalisa/hello_docker:latest
+
 # Actions
 
 https://docs.github.com/en/actions/quickstart
