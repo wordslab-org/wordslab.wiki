@@ -322,21 +322,34 @@ You can use plain text to track tasks that don't have a corresponding issue and 
 
 ## Labels
 
-Add a label to categorize your issue.
+You can manage your work on GitHub by creating labels to categorize issues, pull requests, and discussions. You can apply labels in the repository the label was created in. Once a label exists, you can use the label on any issue, pull request, or discussion within that repository.
+
+You can use the default labels, or you can create a new label. 
+- Organization owners can customize the default labels for repositories in their organization
+- Anyone with write access to a repository can create a label.
+
+Anyone with triage access to a repository can apply and dismiss labels.
 
 Users can filter issues by label to find all issues that have a specific label.
 
-You can use the default labels, or you can create a new label.
-
-https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels
-
 ## Milestones
 
-You can add a milestone to track the issue as part of a date based target.
+You can use milestones to track progress on groups of issues or pull requests in a repository.
 
-A milestone will show the progress of the issues as the target date approaches.
+When you create a milestone, you can associate it with issues and pull requests.
 
-https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+You can add a milestone to track the issue as part of a date based target. A milestone will show the progress of the issues as the target date approaches.
+
+To better manage your project, you can view details about your milestone. From the milestone page, you can see:
+- A user-provided description of the milestone, which can include information like a project overview, relevant teams, and projected due dates
+- The milestone's due date
+- The milestone's completion percentage
+- The number of open and closed issues and pull requests associated with the milestone
+- A list of the open and closed issues and pull requests associated with the milestone
+
+Additionally, you can edit the milestone from the milestone page and create new issues that are, by default, associated with the milestone.
+
+You can prioritize open issues and pull requests in a milestone by clicking to the left of an issue or pull request's checkbox, dragging it to a new location, and dropping it.
 
 ## Projects
 
