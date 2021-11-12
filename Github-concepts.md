@@ -1016,13 +1016,11 @@ https://docs.github.com/en/packages/learn-github-packages/introduction-to-github
 
 For more information about configuring your package client for use with GitHub Packages, see "Working with a GitHub Packages registry."
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry
-- https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-docker-registry
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-rubygems-registry
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-apache-maven-registry
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry
 - https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry
-- https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry
 
 ## Permissions for GitHub Packages
 
@@ -1081,6 +1079,49 @@ Connecting a repository to a container image using the command line
 - $ docker push ghcr.io/OWNER/IMAGE-NAME:TAG
 - For example:
 - $ docker push ghcr.io/monalisa/hello_docker:latest
+
+## Publishing a package
+
+You can publish a package to GitHub Packages to make the package available for others to download and re-use.
+
+You can help people understand and use your package by providing a description and other details like installation and usage instructions on the package page. GitHub provides metadata for each version, such as the publication date, download activity, and recent versions. For an example package page, see @Codertocat/hello-world-npm.
+
+You can publish packages in a public repository (public packages) to share with all of GitHub, or in a private repository (private packages) to share with collaborators or an organization. A repository can be connected to more than one package. To prevent confusion, make sure the README and description clearly provide information about each package.
+
+If a new version of a package fixes a security vulnerability, you should publish a security advisory in your repository. GitHub reviews each published security advisory and may use it to send Dependabot alerts to affected repositories.
+
+You can publish a package to GitHub Packages using any supported package client by following the same general guidelines.
+- Create or use an existing access token with the appropriate scopes for the task you want to accomplish.
+- Authenticate to GitHub Packages using your access token and the instructions for your package client.
+- Publish the package using the instructions for your package client.
+
+## Packages with GitHub Actions
+
+You can configure a workflow in GitHub Actions to automatically publish or install a package from GitHub Packages.
+
+You can extend the CI and CD capabilities of your repository by publishing or installing packages as part of your workflow.
+
+To authenticate to the Container registry within a GitHub Actions workflow, use the GITHUB_TOKEN for the best security and experience. If your workflow is using a personal access token (PAT) to authenticate to ghcr.io, then we highly recommend you update your workflow to use the GITHUB_TOKEN.
+
+If you're using the Container registry in actions, follow our security best practices at "Security hardening for GitHub Actions."
+
+When you enable GitHub Actions, GitHub installs a GitHub App on your repository. The GITHUB_TOKEN secret is a GitHub App installation access token. You can use the installation access token to authenticate on behalf of the GitHub App installed on your repository. The token's permissions are limited to the repository that contains your workflow. 
+
+You can use GitHub Actions to automatically publish packages as part of your continuous integration (CI) flow. This approach to continuous deployment (CD) allows you to automate the creation of new package versions, if the code meets your quality standards. 
+
+Configuration steps vary by package client. 
+
+The following example demonstrates how you can use GitHub Actions to build your app, and then automatically create a Docker image and publish it to GitHub Packages.
+
+https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions#publishing-a-package-using-an-action
+
+You can install packages as part of your CI flow using GitHub Actions. For example, you could configure a workflow so that anytime a developer pushes code to a pull request, the workflow resolves dependencies by downloading and installing packages hosted by GitHub Packages. Then, the workflow can run CI tests that require the dependencies.
+
+Installing packages hosted by GitHub Packages through GitHub Actions requires minimal configuration or additional authentication when you use the GITHUB_TOKEN. Data transfer is also free when an action installs a package. 
+
+Configuration steps vary by package client. 
+
+
 
 # Actions
 
