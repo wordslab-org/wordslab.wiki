@@ -87,3 +87,43 @@ export enum PipelineType {
 ## Load/push from/to the Hub
 
 You have access to the repos as with any other Git-based repository! You can even upload very large files.
+
+# Repos
+
+## Model cards
+
+The model cards are markdown files that accompany the models and provide very useful information. They are extremely important for discoverability, reproducibility and sharing! 
+
+They are the README.md file in any repo.
+
+The model card should describe:
+- the model
+- its intended uses & potential limitations, including bias and ethical considerations as detailed in Mitchell, 2018
+- the training params and experimental info (you can embed or link to an experiment tracking platform for reference)
+- which datasets did you train on and your eval results
+
+**Model card metadata**
+
+The model cards have a YAML section that specify metadata. These are the fields
+
+```
+---
+language: 
+  - "List of ISO 639-1 code for your language"
+  - lang1
+  - lang2
+thumbnail: "url to a thumbnail used in social sharing"
+tags:
+- tag1
+- tag2
+license: "any valid license identifier"
+datasets:
+- dataset1
+- dataset2
+metrics:
+- metric1
+- metric2
+---
+```
+
+https://huggingface.co/docs/hub/model-repos#what-are-model-cards-and-why-are-they-useful
